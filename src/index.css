@@ -1,0 +1,218 @@
+/* ==========================================================================
+   WINDROSE — design tokens
+   A field almanac for wandering weather. Instrument-panel aesthetic:
+   brass bezels, ruled paper, mechanical readouts.
+   ========================================================================== */
+
+:root {
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+
+  --shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-panel-light: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 10px 24px rgba(22, 35, 58, 0.1);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- Night station (default) ------------------------------------------- */
+:root,
+[data-theme='dark'] {
+  --bg: #0f1a2b;
+  --bg-soft: #13223a;
+  --panel: #172742;
+  --panel-raised: #1c2e4d;
+  --ink: #ede6d6;
+  --ink-dim: #a9b4c6;
+  --hairline: rgba(237, 230, 214, 0.14);
+  --brass: #c9a227;
+  --brass-dim: #8f7522;
+  --teal: #5aa0a4;
+  --rust: #d1734b;
+}
+
+/* ---- Day station --------------------------------------------------------*/
+[data-theme='light'] {
+  --bg: #ede6d6;
+  --bg-soft: #f4efe3;
+  --panel: #faf6ea;
+  --panel-raised: #ffffff;
+  --ink: #182338;
+  --ink-dim: #5b6577;
+  --hairline: rgba(24, 35, 56, 0.12);
+  --brass: #9b7519;
+  --brass-dim: #c9a227;
+  --teal: #2f6367;
+  --rust: #a84e30;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease);
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(201, 162, 39, 0.08), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 0%, rgba(90, 160, 164, 0.08), transparent 55%);
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--brass);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ---- typography scale --------------------------------------------------*/
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-optical-sizing: auto;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+}
+
+p {
+  line-height: 1.65;
+  color: var(--ink-dim);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ---- shared panel / bezel language --------------------------------------*/
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+[data-theme='light'] .panel {
+  box-shadow: var(--shadow-panel-light);
+}
+
+.bezel {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 1px;
+  background: linear-gradient(155deg, var(--brass) 0%, transparent 18%, transparent 82%, var(--brass) 100%);
+  opacity: 0.9;
+}
+
+.bezel > .panel {
+  border-radius: calc(var(--radius-lg) - 1px);
+}
+
+.hairline {
+  border: none;
+  border-top: 1px solid var(--hairline);
+  margin: 0;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: var(--radius-md);
+  padding: 11px 20px;
+  border: 1px solid var(--hairline);
+  background: var(--panel-raised);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.btn:hover {
+  border-color: var(--brass);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--brass);
+  color: #14100a;
+  border-color: var(--brass);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 0 16px 60px;
+  }
+}

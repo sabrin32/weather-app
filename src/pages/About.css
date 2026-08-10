@@ -1,0 +1,74 @@
+.about {
+  padding-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 20px;
+}
+
+.about-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 640px;
+}
+
+.about-stack-heading {
+  padding-top: 6px;
+}
+
+.stack-list {
+  padding: 8px 24px;
+}
+
+.stack-row {
+  display: flex;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--hairline);
+  align-items: flex-start;
+}
+
+.stack-row:last-child {
+  border-bottom: none;
+}
+
+.stack-index {
+  color: var(--brass);
+  font-size: 0.85rem;
+  padding-top: 4px;
+}
+
+.stack-copy {
+  flex: 1;
+}
+
+.stack-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stack-heading h2 {
+  font-size: 1.1rem;
+}
+
+.stack-copy p {
+  margin: 8px 0 0;
+}
+
+.about-how {
+  padding: 26px;
+}
+
+.about-steps {
+  color: var(--ink-dim);
+  line-height: 1.8;
+  padding-left: 22px;
+}
+
+.about-steps li::marker {
+  color: var(--brass);
+  font-family: var(--font-mono);
+}

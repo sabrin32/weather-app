@@ -1,0 +1,53 @@
+.toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 7px 12px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.toggle-pill .is-dim {
+  color: var(--ink-dim);
+}
+
+.toggle-track {
+  position: relative;
+  width: 30px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--hairline);
+}
+
+.toggle-track-sm {
+  width: 26px;
+}
+
+.toggle-knob {
+  position: absolute;
+  top: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--brass);
+  transition: left 0.2s var(--ease);
+}
+
+.toggle-knob[data-pos='left'] {
+  left: 1px;
+}
+.toggle-knob[data-pos='right'] {
+  left: 16px;
+}
+
+.toggle-knob-sm[data-pos='right'] {
+  left: 12px;
+}

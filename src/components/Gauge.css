@@ -1,0 +1,73 @@
+.gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.gauge-face {
+  width: 108px;
+  height: 108px;
+}
+
+.gauge-ring {
+  fill: var(--panel-raised);
+  stroke: var(--hairline);
+  stroke-width: 1;
+}
+
+.gauge-track {
+  stroke: var(--hairline);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.gauge-fill {
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.6s var(--ease);
+}
+
+.gauge-fill-brass {
+  stroke: var(--brass);
+}
+.gauge-fill-teal {
+  stroke: var(--teal);
+}
+.gauge-fill-rust {
+  stroke: var(--rust);
+}
+
+.gauge-needle {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: transform 0.6s var(--ease);
+}
+
+.gauge-hub {
+  fill: var(--ink);
+}
+
+.gauge-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.gauge-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.gauge-unit {
+  font-size: 0.85rem;
+  color: var(--ink-dim);
+  margin-left: 2px;
+}
+
+.gauge-label {
+  text-align: center;
+}
